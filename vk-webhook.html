@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VK to Discord Bridge</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>Настройка моста ВК → Discord</h1>
+    
+    <div>
+        <h3>Шаг 1: Получите ключ подтверждения от ВК</h3>
+        <p>После настройки Callback API ВК выдаст строку подтверждения</p>
+        <input type="text" id="confirmationCode" placeholder="213f97e7">
+        <button onclick="setConfirmation()">Сохранить</button>
+    </div>
+    
+    <div>
+        <h3>Шаг 2: Введите URL Discohook</h3>
+        <p>Скопируйте URL из discohook.org после настройки сообщения</p>
+        <textarea id="discohookUrl" rows="3" cols="80" placeholder="https://discohook.org/?data=eyJtZXNzYWdlcyI6W3siZGF0YSI6eyJjb250ZW50IjoiMTIiLCJlbWJlZHMiOlt7InRpdGxlIjoi0J3QvtCy0YvQuSDQv9C-0YHRgiDQsiDQs9GA0YPQv9C_0LUhIiwiZGVzY3JpcHRpb24iOiJ7dGV4dH0iLCJ1cmwiOiJ7cG9zdF91cmx9IiwiY29sb3IiOjIwMDExMjUsImZpZWxkcyI6W3sibmFtZSI6ItCU0LDRgtCwIiwidmFsdWUiOiJ7ZGF0ZX0ifSx7Im5hbWUiOiLQk9GA0YPQv9C_0LAiLCJ2YWx1ZSI6Intncm91cF9uYW1lfSJ9XSwiYXV0aG9yIjp7Im5hbWUiOiJ7YXV0aG9yfSJ9LCJpbWFnZSI6eyJ1cmwiOiJ7aW1hZ2VfdXJsfSJ9fV0sImF0dGFjaG1lbnRzIjpbXX19XX0"></textarea>
+        <br>
+        <button onclick="setDiscohookUrl()">Сохранить URL</button>
+    </div>
+    
+    <div>
+        <h3>Шаг 3: Получите ваш Webhook Endpoint</h3>
+        <p>Используйте этот URL в настройках Callback API ВК:</p>
+        <code id="webhookUrl"></code>
+        <button onclick="copyWebhookUrl()">Копировать</button>
+    </div>
+    
+    <script>
+    // Генерируем уникальный ID для вашего вебхука
+    const userId = localStorage.getItem('vk_user_id') || 'user_' + Math.random().toString(36).substr(2, 9);
+    localStorage.setItem('vk_user_id', userId);
+    
+    // Базовый URL (можно изменить на свой сервер)
+    const baseUrl = 'https://vk2discord-bridge.vercel.app';
+    
+    function setConfirmation() {
+        const code = document.getElementById('confirmationCode').value;
+        localStorage.setItem('vk_confirmation', code);
+        alert('Код подтверждения сохранен!');
+    }
+    
+    function setDiscohookUrl() {
+        const url = document.getElementById('discohookUrl').value;
+        localStorage.setItem('discohook_url', url);
+        alert('URL Discohook сохранен!');
+    }
+    
+    function updateWebhookUrl() {
+        const webhookUrl = `${baseUrl}/api/webhook/${userId}`;
+        document.getElementById('webhookUrl').textContent = webhookUrl;
+    }
+    
+    function copyWebhookUrl() {
+        const text = document.getElementById('webhookUrl').textContent;
+        navigator.clipboard.writeText(text);
+        alert('URL скопирован в буфер обмена!');
+    }
+    
+    // Инициализация
+    updateWebhookUrl();
+    </script>
+</body>
+</html>
